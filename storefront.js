@@ -56,9 +56,10 @@ export function benefitStrip(){
   ['<path d="M2 5h13v12H2zM15 9h4l3 4v4h-7"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/>','ENTREGA','Consulte o frete pelo CEP'],
   ['<path d="M3 12a9 9 0 0 1 18 0v5a3 3 0 0 1-3 3h-3M3 12v4a2 2 0 0 0 2 2h2v-7H5a2 2 0 0 0-2 2M21 12v4a2 2 0 0 1-2 2h-2v-7h2a2 2 0 0 1 2 2"/>','ATENDIMENTO','Suporte Sport Gym']
  ];
- return '<section class="benefit-strip" aria-label="Benefícios da Sport Gym">'+benefits.map(([icon,title,sub])=>'<div class="benefit-item"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icon+'</svg><div><strong>'+title+'</strong><span>'+sub+'</span></div></div>').join('')+'</section>';
+ return '<section class="benefit-strip" aria-label="Benefícios da Sport Gym">'+benefits.map(([icon,title,sub])=>'<div class="benefit-item"><span class="benefit-icon"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icon+'</svg></span><div><strong>'+title+'</strong><span>'+sub+'</span></div></div>').join('')+'</section>';
 }
+
 export function productSpecs(product,variant){
  const entries=[['Modelo',product.name],['Categoria',product.category],...(product.weights?[['Peso',variant]]:[]),['Venda','Unidade']];
- return '<details class="quick-specs" open><summary>Especificações <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><dl id="quick-specs-list">'+entries.map(([label,value])=>'<div><dt>'+safeText(label)+'</dt><dd>'+safeText(value)+'</dd></div>').join('')+'</dl></details>';
+ return '<section class="specifications" aria-labelledby="specifications-title"><h3 id="specifications-title">Especificações</h3><dl class="specification-table">'+entries.map(([label,value])=>'<div><dt>'+safeText(label)+'</dt><dd>'+safeText(value)+'</dd></div>').join('')+'</dl></section>';
 }
