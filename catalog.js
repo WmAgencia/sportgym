@@ -11,8 +11,8 @@ export const products = [
 {id:'straps',name:'Straps para levantamento',category:'Acessórios',price:3490,asset:'straps'},
 {id:'tapete',name:'Tapete de exercícios',category:'Treino em casa',price:7990,asset:'mat'},
 {id:'corda',name:'Corda de pular',category:'Cardio',price:2990,asset:'rope'},
-{id:'rolo',name:'Rolo de liberação miofascial',category:'Mobilidade',price:5990,asset:null},
-{id:'caneleiras',name:'Caneleiras de peso',category:'Acessórios',price:8990,asset:null}
+{id:'rolo',name:'Rolo de liberação miofascial',category:'Mobilidade',price:5990,asset:'roller'},
+{id:'caneleiras',name:'Caneleiras de peso',category:'Acessórios',price:8990,asset:'ankle'}
 ];
 export const collections = [
 {title:'Mais vendidas',subtitle:'Os favoritos de quem leva o treino a sério.',ids:['halter-sextavado','garrafa-termica','camiseta-performance','kit-mini-bands']},
@@ -21,6 +21,6 @@ export const collections = [
 ];
 export const money = cents => new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(cents/100);
 export const byId = id => products.find(p=>p.id===id);
-export const photoPaths = ['assets/halter-1.png','assets/halter-2.png','assets/halter-3.png','assets/halter-4.png'];
-// As fotografias ainda não foram exportadas do Figma. Marcar true apenas após adicionar os arquivos.
-export const photosReady = false;
+export const photoPaths = ['assets/halter-1.svg','assets/halter-2.svg','assets/halter-3.svg','assets/halter-4.svg'];
+// Ilustrações locais de produto; substituir por fotos licenciadas no catálogo real.
+export const photosReady = true; // Galeria vetorial demonstrativa
