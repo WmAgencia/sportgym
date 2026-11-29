@@ -19,3 +19,6 @@ Os testes são versionados em tests/; execute em Node.js 22 antes de publicar. O
 ## Deploy na Vercel
 
 O frontend é exportado por `npm run build:vercel` para `dist/`. O preset é Other (framework null), Node 22, sem servidor Node no entrypoint. O deploy estático permite navegar pelo catálogo e usar favoritos e carrinho local. O checkout e o painel exigem uma API persistente; `server.js` usa SQLite e deve ser hospedado separadamente em uma instância com volume persistente. Até integrar essa API, a Vercel fica em modo de demonstração, sem pagamentos. Não hospedar SQLite no filesystem efêmero de funções serverless.
+
+### Renderização da loja na Vercel
+O build gera HTML inicial completo usando o mesmo renderizador compartilhado do navegador (`storefront.js`). A versão estática não aguarda a API SQLite e não publica o painel administrativo. O servidor separado continua oferecendo o painel. A configuração de demonstração mantém o checkout desativado até a integração do backend.
