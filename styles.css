@@ -267,3 +267,6 @@
  .product-page .product>.gallery,.product-page .product>.info{align-self:center}
  .product-page .product>.info{width:100%;margin-block:0;justify-content:center;min-width:0}
 }
+
+/* Black Friday announcement on storefront, retaining original product header. */
+.black-friday-banner{display:flex;align-items:center;justify-content:center;gap:6px;flex:1;min-height:36px;text-align:center;font-size:12px;line-height:1.35;padding:7px 0}.black-friday-banner strong{font-size:11px;letter-spacing:.05em}.black-friday-banner .black-friday-cta{font-weight:700;text-decoration:underline;text-underline-offset:3px}.top .top-original{display:none}.product-page .black-friday-banner{display:none}.product-page .top .top-original{display:revert}@media(max-width:760px){.black-friday-banner .black-friday-copy{display:none}.black-friday-banner .black-friday-cta{display:inline}.product-page .top span.top-original{display:none}}
