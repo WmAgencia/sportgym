@@ -338,3 +338,11 @@ body:has(.marketplace-home) #main{padding-top:20px;padding-bottom:44px}
 .card-media .picture .product-image-wrap{display:block;width:100%;height:100%;overflow:hidden}
 .card-media .picture .product-image-wrap img{display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;object-position:center}
 .card-media .picture .product-image-error:not([hidden]){position:absolute;inset:0;display:grid;place-items:center}
+
+/* A single square image viewport for every listing, with a dedicated full-bleed photo layer. */
+.card .card-media,.home-shelf .card .card-media{flex:0 0 auto;width:100%;height:auto;aspect-ratio:1/1;min-height:0}
+.card .card-media.card-media-photo{background:#fff}
+.card .card-media.card-media-photo .picture{position:absolute;display:block;inset:0;width:auto;height:auto;padding:0;margin:0;overflow:hidden}
+.card .card-media.card-media-photo .picture .product-image-wrap{position:absolute;inset:0;display:block;width:auto;height:auto;min-width:0;margin:0;padding:0;overflow:hidden}
+.card .card-media.card-media-photo .picture .product-image-wrap img{position:absolute;inset:0;display:block;width:100%;height:100%;min-width:100%;min-height:100%;max-width:none;max-height:none;object-fit:cover;object-position:50% 50%;margin:0;padding:0}
+.card .card-media.card-media-photo .picture img[data-supplier-image]{transform:scale(1.16);transform-origin:center center}
