@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createStorefront, reviewStats, ratingSummary, reviewsSection} from '../storefront.js';
+import {createStorefront, reviewStats, ratingSummary, reviewsSection, benefitStrip, productSpecs} from '../storefront.js';
 import {readFileSync,existsSync} from 'node:fs';
 import {resolve} from 'node:path';
 test('homepage and navigation render without browser globals or API',()=>{const r=createStorefront();const h=r.home();assert.match(h,/O SEU LIMITE/);assert.match(h,/Mais vendidas/);assert.match(h,/Essenciais para musculação/);assert.match(h,/Treino em casa/);assert.equal((h.match(/class="card"/g)||[]).length,12);assert.match(r.navigation(),/Todas as categorias/);for(const [,name] of h.matchAll(/src="(assets\/[^"]+)"/g))assert.ok(existsSync(resolve(name)),name)});
@@ -16,3 +16,6 @@ test('product layout preserves all purchase controls and viewport responsive gal
 test('department navigation is hidden only on product pages',()=>{const css=readFileSync('styles.css','utf8');assert.match(css,/\.product-page header \.nav\{display:none\}/)});
 
 test('product page has no breadcrumb navigation',()=>{const js=readFileSync('app.js','utf8');assert.doesNotMatch(js,/<nav class="crumb"/)});
+
+test('benefits strip contains four icons and avoids unconfirmed commercial terms',()=>{const h=benefitStrip();assert.equal((h.match(/class="benefit-item"/g)||[]).length,4);assert.equal((h.match(/<svg /g)||[]).length,4);assert.doesNotMatch(h,/FRETE GRÁTIS|12X|5% OFF/);assert.match(createStorefront().home(),/class="benefit-strip"/)});
+test('quick product specifications are directly after shipping, and use selected variant',()=>{const js=readFileSync('app.js','utf8');assert.match(js,/<\/form><p id="shipping-result"[^>]*><\/p><\/div>'\+productSpecs\(p,variant\)/);const h=productSpecs({name:'Halter',category:'Musculação',weights:['2 kg','10 kg']},'2 kg');assert.match(h,/2 kg/);assert.doesNotMatch(h,/10 kg/);assert.match(h,/<details class="quick-specs" open>/)});

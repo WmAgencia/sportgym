@@ -85,3 +85,24 @@
 
 /* Keep department navigation on the storefront, not on product detail pages. */
 .product-page header .nav{display:none}
+
+/* Edifier-inspired benefits layout, adapted to Sport Gym's neutral identity. */
+.benefit-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;width:100%;padding:22px 0;background:#fff}
+.benefit-item{display:flex;align-items:center;justify-content:center;gap:16px;padding:8px 22px;min-width:0;min-height:54px}
+.benefit-item+.benefit-item{border-left:1px solid var(--border)}
+.benefit-item svg{color:var(--taupe);flex:0 0 28px}
+.benefit-item>div{display:grid;gap:4px}
+.benefit-item strong{font-size:14px;font-weight:750;line-height:1.2;letter-spacing:-.1px}
+.benefit-item span{color:var(--muted);font-size:12px;line-height:1.4}
+.product-main>.benefit-strip{margin-top:12px;border-block:1px solid var(--border)}
+.quick-specs{border-top:1px solid var(--border);padding:9px 0 0;min-width:0}
+.quick-specs summary{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700;font-size:14px;cursor:pointer;list-style:none;min-height:26px}
+.quick-specs summary::-webkit-details-marker{display:none}
+.quick-specs[open] summary svg{transform:rotate(180deg)}
+.quick-specs dl{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;margin:8px 0 0}
+.quick-specs dl>div{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-bottom:1px solid var(--border);padding:5px 0;font-size:12px;min-width:0}
+.quick-specs dt{color:var(--muted);flex-shrink:0}
+.quick-specs dd{margin:0;font-weight:600;text-align:right;overflow-wrap:anywhere}
+@media(max-width:1000px){.benefit-item{padding:8px 12px;gap:10px}.benefit-item strong{font-size:12px}.benefit-item span{font-size:11px}.quick-specs dl{grid-template-columns:1fr}}
+@media(max-width:760px){.benefit-strip{grid-template-columns:repeat(2,minmax(0,1fr));padding:8px 0;gap:0}.benefit-item{justify-content:flex-start;padding:14px 10px;gap:10px;min-height:72px}.benefit-item:nth-child(3){border-left:0}.benefit-item:nth-child(n+3){border-top:1px solid var(--border)}.benefit-item svg{width:24px;height:24px;flex-basis:24px}.quick-specs dl{grid-template-columns:1fr 1fr;gap:5px 12px}}
+@media(max-width:380px){.quick-specs dl{grid-template-columns:1fr}}
