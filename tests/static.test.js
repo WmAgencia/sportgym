@@ -14,3 +14,5 @@ test('built home no longer includes announcement strip', {skip:!existsSync('dist
 test('product layout preserves all purchase controls and viewport responsive gallery',()=>{const js=readFileSync('app.js','utf8'),css=readFileSync('styles.css','utf8');assert.match(js,/document\.documentElement\.classList\.add\('product-page'\)/);assert.match(js,/gallery-with-thumbs/);assert.match(css,/100dvh - 140px/);assert.match(css,/\.product-page \.main-photo #main-image img\{object-fit:contain\}/);for(const text of ['Comprar agora','Adicionar à sacola','Calcule o frete e o prazo de entrega','Quantidade'])assert.ok(js.includes(text));});
 
 test('department navigation is hidden only on product pages',()=>{const css=readFileSync('styles.css','utf8');assert.match(css,/\.product-page header \.nav\{display:none\}/)});
+
+test('product page has no breadcrumb navigation',()=>{const js=readFileSync('app.js','utf8');assert.doesNotMatch(js,/<nav class="crumb"/)});
