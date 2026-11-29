@@ -4,11 +4,12 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22.13.0"
+    "node": "22.x"
   },
   "scripts": {
     "start": "node server.js",
     "test": "node --test",
-    "build": "node --check app.js && node --check catalog.js && node --check server.js && node --check admin.js"
+    "build": "node --check app.js && node --check catalog.js && node --check server.js && node --check admin.js",
+    "build:vercel": "npm run build && node scripts/build-static.mjs"
   }
 }
