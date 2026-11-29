@@ -260,3 +260,10 @@
 @media(min-width:1180px){.product-page .purchase-panel .purchase{grid-template-columns:1fr 1fr}.product-page .purchase-panel .pill{padding-inline:12px;white-space:nowrap}}
 @media(max-width:1050px){.benefit-strip{grid-template-columns:repeat(2,minmax(0,1fr));padding:6px 0}.benefit-item:nth-child(n){border:0}.benefit-item:nth-child(even){border-left:1px solid var(--border)}.benefit-item:nth-child(n+3){border-top:1px solid var(--border)}}
 @media(max-width:760px){.brand{font-size:25px;letter-spacing:-1.5px}.product-page .product-main{padding-top:36px;gap:32px}.product-page .info{gap:16px}.product-page .product-heading h1{font-size:29px}.product-page .purchase-panel .pill{height:48px;min-height:48px}.product-page .product-main>.product-details{padding:24px 0;gap:20px}.description-heading h2{font-size:24px}.benefit-item:nth-child(n){padding:14px 12px;min-height:76px;border-radius:0;gap:10px}.benefit-item .benefit-icon{width:25px;height:25px;flex-basis:25px}.benefit-icon svg{width:23px;height:23px}.benefit-item strong{font-size:11px}}
+
+/* Keep the entire purchase column centered against the product gallery on desktop. */
+@media(min-width:761px){
+ .product-page .product{align-items:center}
+ .product-page .product>.gallery,.product-page .product>.info{align-self:center}
+ .product-page .product>.info{width:100%;margin-block:0;justify-content:center;min-width:0}
+}
