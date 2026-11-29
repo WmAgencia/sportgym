@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {products,collections,byId,money,categories,photosReady} from '../catalog.js';
+import {existsSync} from 'node:fs';
+test('unique product IDs',()=>assert.equal(new Set(products.map(x=>x.id)).size,products.length));
+test('prices use positive integer cents',()=>assert.ok(products.every(p=>Number.isInteger(p.price)&&p.price>0)));
+test('collection references exist',()=>assert.ok(collections.every(c=>c.ids.every(id=>byId(id)))));
+test('all exported product and category illustrations exist',()=>{for(const p of products.filter(p=>p.asset))assert.ok(existsSync(new URL('../assets/'+p.asset+'.svg',import.meta.url)));for(const [,asset] of categories)assert.ok(existsSync(new URL('../assets/cat-'+asset+'.svg',import.meta.url)))});
+test('currency formatted in BRL',()=>assert.match(money(8990),/89,90/));
+test('photo availability is explicit',()=>assert.equal(typeof photosReady,'boolean'));
