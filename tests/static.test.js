@@ -1,8 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createStorefront} from '../storefront.js';
+import {createStorefront, reviewStats, ratingSummary, reviewsSection} from '../storefront.js';
 import {readFileSync,existsSync} from 'node:fs';
 import {resolve} from 'node:path';
 test('homepage and navigation render without browser globals or API',()=>{const r=createStorefront();const h=r.home();assert.match(h,/O SEU LIMITE/);assert.match(h,/Mais vendidas/);assert.match(h,/Essenciais para musculação/);assert.match(h,/Treino em casa/);assert.equal((h.match(/class="card"/g)||[]).length,12);assert.match(r.navigation(),/Todas as categorias/);for(const [,name] of h.matchAll(/src="(assets\/[^"]+)"/g))assert.ok(existsSync(resolve(name)),name)});
 test('favorites are reflected in rendered card',()=>{const r=createStorefront(()=>['halter-sextavado']);assert.match(r.home(),/aria-pressed="true"/)});
 test('built HTML has a complete storefront without JavaScript', {skip:!existsSync('dist/index.html')},()=>{const h=readFileSync('dist/index.html','utf8');assert.match(h,/name="sportgym-deployment" content="static"/);assert.match(h,/O SEU LIMITE/);assert.match(h,/Mais vendidas/);assert.equal((h.match(/class="card"/g)||[]).length,12);assert.ok(existsSync('dist/storefront.js'));assert.ok(!existsSync('dist/server.js'));assert.ok(!existsSync('dist/admin.html'))});
+
+test('new product has zero real reviews and separate review section',()=>{const p={id:'halter-sextavado'};assert.deepEqual(reviewStats(p).distribution.map(x=>x.count),[0,0,0,0,0]);assert.match(ratingSummary(p),/0 avaliações/);assert.match(ratingSummary(p),/href="#avaliacoes"/);assert.match(reviewsSection(p),/Este produto ainda não tem avaliações/);assert.match(reviewsSection(p),/id="avaliacoes"/)});
+test('rating stats use actual valid data and escape review text',()=>{const p={reviews:[{rating:5,author:'<img>',comment:'<script>'},{rating:3},{rating:9}]};assert.equal(reviewStats(p).count,2);assert.equal(reviewStats(p).average,4);assert.match(reviewsSection(p),/&lt;script&gt;/);assert.doesNotMatch(reviewsSection(p),/<script>/)});
+test('built home no longer includes announcement strip', {skip:!existsSync('dist/index.html')},()=>{const h=readFileSync('dist/index.html','utf8');assert.doesNotMatch(h,/Loja em demonstração · Catálogo/);assert.match(h,/<svg class="bag-icon"/)});

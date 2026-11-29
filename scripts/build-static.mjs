@@ -11,7 +11,7 @@ for(const name of ['styles.css','app.js','catalog.js','storefront.js','assets'])
 }
 const {home,navigation}=createStorefront();
 let html=await readFile(resolve(root,'index.html'),'utf8');
-html=html.replace('</head>','<meta name="sportgym-deployment" content="static">\n</head>').replace('<div class="wrap nav-inner" id="nav"></div>','<div class="wrap nav-inner" id="nav">'+navigation()+'</div>').replace('</header>','</header>\n<div class="demo-notice">Loja em demonstração · Catálogo e valores ilustrativos · Sem cobranças reais</div>').replace('<main id="main" class="wrap main"></main>','<main id="main" class="wrap main">'+home()+'</main>');
+html=html.replace('</head>','<meta name="sportgym-deployment" content="static">\n</head>').replace('<div class="wrap nav-inner" id="nav"></div>','<div class="wrap nav-inner" id="nav">'+navigation()+'</div>').replace('<main id="main" class="wrap main"></main>','<main id="main" class="wrap main">'+home()+'</main>');
 if(!html.includes('O SEU LIMITE')||!html.includes('Mais vendidas')||!html.includes('class="card"'))throw Error('HTML da home não foi gerado.');
 await writeFile(resolve(dist,'index.html'),html);
 for(const name of ['index.html','app.js','styles.css','catalog.js','storefront.js']){
