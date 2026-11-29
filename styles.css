@@ -82,3 +82,6 @@
  .product-page .info h1{font-size:30px}
  .product-page .purchase .pill{height:48px;min-height:48px}
 }
+
+/* Keep department navigation on the storefront, not on product detail pages. */
+.product-page header .nav{display:none}

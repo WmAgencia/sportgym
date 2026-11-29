@@ -12,3 +12,5 @@ test('rating stats use actual valid data and escape review text',()=>{const p={r
 test('built home no longer includes announcement strip', {skip:!existsSync('dist/index.html')},()=>{const h=readFileSync('dist/index.html','utf8');assert.doesNotMatch(h,/Loja em demonstração · Catálogo/);assert.match(h,/<svg class="bag-icon"/)});
 
 test('product layout preserves all purchase controls and viewport responsive gallery',()=>{const js=readFileSync('app.js','utf8'),css=readFileSync('styles.css','utf8');assert.match(js,/document\.documentElement\.classList\.add\('product-page'\)/);assert.match(js,/gallery-with-thumbs/);assert.match(css,/100dvh - 140px/);assert.match(css,/\.product-page \.main-photo #main-image img\{object-fit:contain\}/);for(const text of ['Comprar agora','Adicionar à sacola','Calcule o frete e o prazo de entrega','Quantidade'])assert.ok(js.includes(text));});
+
+test('department navigation is hidden only on product pages',()=>{const css=readFileSync('styles.css','utf8');assert.match(css,/\.product-page header \.nav\{display:none\}/)});
