@@ -1,11 +1,14 @@
 {
   "name": "sportgym",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
   "scripts": {
-    "start": "python3 -m http.server 4173",
+    "start": "node server.js",
     "test": "node --test",
-    "build": "node --check app.js && node --check catalog.js"
+    "build": "node --check app.js && node --check catalog.js && node --check server.js && node --check admin.js"
   }
 }

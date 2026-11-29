@@ -1,25 +1,15 @@
 # Sport Gym
 
-Frontend inicial da loja Sport Gym, baseado nas telas aprovadas no [Figma](https://www.figma.com/design/3O2jUIM3X2BTUTwsdbeWOe?node-id=1-2) e na [página de produto](https://www.figma.com/design/3O2jUIM3X2BTUTwsdbeWOe?node-id=9-182).
+E-commerce em HTML/CSS/JS, Node.js 22 e SQLite. Layout baseado no Figma: [home](https://www.figma.com/design/3O2jUIM3X2BTUTwsdbeWOe?node-id=1-2) e [produto](https://www.figma.com/design/3O2jUIM3X2BTUTwsdbeWOe?node-id=9-182).
 
 ## Rodar
+Node.js 22.13+ (SQLite nativo). Execute `npm start` e abra http://localhost:4173. `npm test` executa testes do catálogo e integração. `npm run build` verifica sintaxe. Sem dependências npm externas. Para administração, configure ADMIN_TOKEN aleatório (32+ caracteres) no ambiente do processo e acesse /admin.html. Para carregar arquivo de ambiente local, use `node --env-file=.env server.js`. SQLite exige disco persistente e uma instância única; Dockerfile incluso. Monte volume persistente em /app/data com permissões para o usuário node.
 
-Site estático, sem dependências externas de execução. Com Python 3, rode `npm start` e abra http://localhost:4173. Também pode ser publicado por qualquer hospedagem estática.
+## Fluxo
+Home, catálogo, busca, favoritos, carrinho, variantes, galeria, checkout, consulta via código privado, administração de produtos/preço/estoque/publicação, envio/rastreio. O servidor confere preços e estoque agregado, reserva em transação SQLite e prepara Stripe Checkout. Webhook valida HMAC, tolerância de tempo, deduplicação, moeda e total; sessão expirada devolve estoque. Falha incerta de criação fica em revisão: reconcilie no Stripe antes de liberar a reserva. Dados de cartão não são armazenados.
 
-`npm test` verifica dados do catálogo e existência dos SVGs. `npm run build` verifica sintaxe JavaScript.
+## Demonstração
+Por padrão não há cobrança; pedidos de teste não guardam os dados pessoais digitados. Frete demonstrativo R$ 19,90 / 7 dias úteis e estoque inicial de 30 unidades. Banco demo e produção não podem ser compartilhados. As 15 ilustrações originais permanecem. As imagens não exportadas do Figma foram substituídas por 8 SVGs vetoriais locais criados em código, não pelas fotografias originais. Catálogo, preço e variantes são demonstrativos. Sem deploy executado.
 
-## Entregue
-
-- Home responsiva, departamentos, três vitrines de produtos e campanhas.
-- Página de produto reutilizável, quantidade, variantes, abas e produtos relacionados.
-- Busca e filtros de categorias, favoritos e carrinho persistidos no navegador.
-- Interface de CEP com validação de formato; não inventa cotação.
-- 15 ilustrações SVG originais do Figma, armazenadas localmente em assets/.
-
-## Pendências explícitas
-
-As fotografias das campanhas e as quatro fotos do halter não foram exportadas devido ao limite do plano Starter do Figma e à indisponibilidade de download por rede. Os espaços estão reservados e marcados na interface, sem referências a URLs temporárias. As ilustrações de rolo e caneleiras e os ícones SVG também não foram recuperados. Ícones simples de interface usam texto ou CSS provisoriamente. A galeria usa a ilustração original do halter enquanto a foto não estiver disponível.
-
-Para finalizar a fidelidade visual, exportar as fotos dos nós 1:46, 7:356, 9:229, 9:235, 9:236 e 9:237. Salvar as quatro fotos como assets/halter-1.png até assets/halter-4.png, ativar photosReady em catalog.js e preencher os espaços das campanhas em app.js. Exportar rolo (7:318), caneleiras (7:342) e ícones. Inter usa fallback do sistema quando não instalada.
-
-Dados de catálogo e preços são ilustrativos; não há integração de pagamento, estoque, conta, pedidos, avaliações ou frete real. Não é uma loja transacional pronta para operar. Nenhum deploy externo foi iniciado.
+## Ativar vendas (não realizado)
+Configure STORE_LIVE=true, PUBLIC_URL HTTPS (origem, sem caminho), STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, ADMIN_TOKEN e tabela SHIPPING_PRICE_CENTS / SHIPPING_DAYS no ambiente do servidor. Se definir DB_PATH, aponte a um novo banco. Cadastre /api/stripe/webhook no Stripe para checkout.session.completed, checkout.session.expired e checkout.session.async_payment_succeeded. Comece com Stripe em modo de teste. Publique apenas produtos reais com foto licenciada (adicione arquivos em assets/ e indique caminho no painel), estoque e preço confirmados. O estoque é agregado por produto; variantes com preços/estoques distintos devem ser cadastradas como SKUs separados. Frete usa tabela fixa da loja, não cotação automática da transportadora. Checkout implementado para cartão, sem Pix. Consulta por código privado, sem conta com senha ou envio de e-mail. Notas fiscais, política de devolução/reembolso, antifraude, monitoramento, backups, conciliação de falhas e sincronização de fornecedores exigem validação e implementação operacional. Não considere a loja pronta para receber cobranças reais sem testar o ambiente Stripe e revisar catálogo e políticas.
